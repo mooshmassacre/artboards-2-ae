@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Artboards 2 AE</title>
+<link rel="stylesheet" href="style.css">
+<script src="src/panel.js"></script>
+</head>
+<body>
+<div id="app">
+  <div class="head">
+    <div id="stage"></div>
+    <div class="head-text">
+      <div id="title" class="title"></div>
+      <div id="subtitle" class="subtitle"></div>
+    </div>
+  </div>
+
+  <div id="frame" class="block">
+    <div class="label">Tamanho do quadro</div>
+    <div class="segments" role="radiogroup">
+      <div id="first" class="segment" role="radio" tabindex="0"><div class="segment-name">Primeira</div><div class="segment-size"></div></div>
+      <div id="largest" class="segment" role="radio" tabindex="0"><div class="segment-name">Maior</div><div class="segment-size"></div></div>
+    </div>
+  </div>
+
+  <div id="options" class="block">
+    <div class="option" id="clip" role="switch" tabindex="0"><div class="option-text">Recortar nas artboards</div><div class="switch"><div class="knob"></div></div></div>
+    <div class="option" id="backgrounds" role="switch" tabindex="0"><div class="option-text">Manter cor de fundo</div><div class="switch"><div class="knob"></div></div></div>
+    <div class="option" id="unlock" role="switch" tabindex="0"><div class="option-text">Desbloquear layers</div><div class="switch"><div class="knob"></div></div></div>
+  </div>
+
+  <div id="notes" class="notes"></div>
+  <div id="primary" class="button" role="button" tabindex="0"></div>
+  <div id="secondary" class="link" role="button" tabindex="0"></div>
+  <div id="footnote" class="footnote">Seu PSD original não é alterado.</div>
+</div>
+</body>
+</html>

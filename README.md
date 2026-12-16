@@ -54,7 +54,11 @@ O fluxo é: solicitação → condições e licença → aceite → ativação e
 
 Somente modelos vazios devem ser versionados. Dados de clientes, contratos preenchidos e comprovantes ficam em armazenamento privado. Este repositório não envia mensagens nem processa pagamentos.
 
-## Painel Photoshop — beta
+## Plugin UXP 2.0 — beta
+
+Novo plugin para Photoshop, com motor reescrito para artboards de tamanhos diferentes, máscaras, preenchimentos e ajustes. Testado no Photoshop 28.0. Consulte [uxp/LEIA-ME.md](uxp/LEIA-ME.md).
+
+## Painel CEP — legado
 
 O novo painel **Artboards 2 AE 0.1.0-beta.1** reaproveita o motor JSX 1.0.3 e inclui ícones para a barra lateral de painéis recolhidos do Photoshop. Consulte [instalação e limitações](plugin/LEIA-ME-PLUGIN.md). Esta beta ainda precisa de validação dentro do Photoshop 27.x; não substitui a release estável do JSX.
 

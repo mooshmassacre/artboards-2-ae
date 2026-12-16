@@ -1,0 +1,43 @@
+/* Identity: frames of different sizes sharing one corner. One accent, system type. */
+:root { --accent: #ff7a45; --on-accent: #1f0e06; }
+body { margin: 0; padding: 0; background-color: var(--uxp-host-background-color); color: var(--uxp-host-text-color); font-family: "SF Pro Text", "Segoe UI", sans-serif; overflow-y: auto; }
+#app { padding: 16px; }
+.head { display: flex; flex-direction: row; align-items: center; min-height: 64px; }
+.head-text { flex: 1; min-width: 0; }
+.hidden { display: none; }
+
+#stage { position: relative; width: 72px; height: 64px; margin-right: 14px; flex-shrink: 0; }
+.frame { position: absolute; border: 1px solid var(--uxp-host-text-color-secondary); border-radius: 3px; opacity: 0.55; }
+.frame.canvas { border: 2px solid var(--accent); opacity: 1; }
+.busy .frame.canvas { opacity: 0.45; }
+
+.title { font-size: 17px; font-weight: 600; letter-spacing: -0.2px; line-height: 21px; }
+.subtitle { font-size: 12px; line-height: 17px; margin-top: 3px; color: var(--uxp-host-text-color-secondary); word-wrap: break-word; }
+
+.block { margin-top: 14px; }
+.label { font-size: 11px; letter-spacing: 0.1px; margin-bottom: 6px; color: var(--uxp-host-text-color-secondary); }
+.segments { display: flex; flex-direction: row; }
+.segment { flex: 1; padding: 6px 10px; border: 1px solid var(--uxp-host-border-color); border-radius: 8px; cursor: pointer; }
+.segment:first-child { margin-right: 8px; }
+.segment.on { border-color: var(--accent); }
+.segment-name { font-size: 12px; font-weight: 600; }
+.segment-size { font-size: 11px; margin-top: 1px; color: var(--uxp-host-text-color-secondary); }
+
+.option { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 28px; cursor: pointer; }
+.option-text { font-size: 12px; }
+.switch { width: 28px; height: 16px; border-radius: 8px; background-color: #808080; position: relative; flex-shrink: 0; }
+.knob { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 6px; background-color: #ffffff; }
+.option.on .switch { background-color: var(--accent); }
+.option.on .knob { left: 14px; }
+
+.notes { margin-top: 10px; font-size: 11px; line-height: 16px; color: var(--uxp-host-text-color-secondary); }
+.note { margin-bottom: 6px; }
+
+.button { margin-top: 12px; padding: 9px 12px; border-radius: 10px; background-color: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 600; text-align: center; cursor: pointer; }
+.button:hover { background-color: #ff8b5c; }
+.button:active { background-color: #e0622f; }
+.button.off { opacity: 0.35; cursor: default; }
+.link { margin-top: 8px; padding: 6px; font-size: 12px; text-align: center; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.footnote { margin-top: 8px; font-size: 11px; text-align: center; color: var(--uxp-host-text-color-secondary); }
+.segment:focus, .option:focus, .button:focus, .link:focus { outline: 2px solid var(--accent); }

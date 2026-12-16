@@ -17,3 +17,7 @@ outputs/*-rc.*.zip
 
 # Pacote local do painel Photoshop (gerado por tools/build-plugin.py).
 outputs/Artboards-2-AE-Plugin-*.zip
+
+# Pacote do plugin UXP (gerado por tools/build-uxp.py).
+outputs/*.ccx
+outputs/Artboards-2-AE-Instalador-*.zip

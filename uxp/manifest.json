@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 5,
+  "id": "studio.mooshmassacre.artboards2ae",
+  "name": "Artboards 2 AE",
+  "version": "2.0.0",
+  "main": "index.html",
+  "host": { "app": "PS", "minVersion": "27.0.0", "data": { "apiVersion": 2 } },
+  "requiredPermissions": { "localFileSystem": "request", "clipboard": "readAndWrite" },
+  "entrypoints": [{
+    "type": "panel", "id": "main", "label": { "default": "Artboards 2 AE" },
+    "minimumSize": { "width": 230, "height": 200 }, "maximumSize": { "width": 2000, "height": 2000 }, "preferredDockedSize": { "width": 280, "height": 520 }, "preferredFloatingSize": { "width": 300, "height": 560 },
+    "icons": [
+      { "width": 23, "height": 23, "path": "icons/panel-dark.png", "scale": [1, 2], "theme": ["darkest", "dark", "medium"] },
+      { "width": 23, "height": 23, "path": "icons/panel-light.png", "scale": [1, 2], "theme": ["lightest", "light"] }
+    ]
+  }],
+  "icons": [{ "width": 48, "height": 48, "path": "icons/plugin.png", "scale": [1, 2], "theme": ["all"], "species": ["pluginList"] }]
+}
