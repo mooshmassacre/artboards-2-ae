@@ -2,7 +2,7 @@
 
 ## 2.0.1 (beta) — 2026-12-16
 
-- Pacote para Windows (`tools/build-windows.py`): `.ccx` com scripts de instalar e remover que usam o instalador oficial da Adobe e abrem o Creative Cloud quando preciso.
+- Instalador para Windows (`tools/build-windows.py`): `.exe` com ícone e janela próprios, que instala e remove pelo agente oficial da Adobe, abre o Creative Cloud quando preciso e tenta de novo se ele não responder.
 - O painel agora se atualiza quando um documento é fechado ou trocado sem aviso do Photoshop (por exemplo, por script), em vez de continuar mostrando um documento que já foi fechado.
 - Testado no Windows 11 com Photoshop 27.9 e After Effects 26.3: painel, conversão, salvar PSD, comparação de pixels e importação no AE.
 

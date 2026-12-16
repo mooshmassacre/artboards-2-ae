@@ -36,10 +36,11 @@ Um plugin do Photoshop que transforma cada artboard em um grupo, todos alinhados
 ### Windows
 
 1. Baixe o `Artboards-2-AE-Windows-<versão>.zip` em [Releases](https://github.com/mooshmassacre/artboards-2-ae/releases) e extraia a pasta inteira.
-2. Feche o Photoshop e abra **Instalar Artboards 2 AE.cmd**.
-3. Abra o Photoshop e vá em **Plugins › Artboards 2 AE**.
+2. Feche o Photoshop e abra **Instalar Artboards 2 AE**.
+3. Clique em **Instalar**.
+4. Abra o Photoshop e vá em **Plugins › Artboards 2 AE**.
 
-Se o Windows mostrar o aviso do SmartScreen, clique em **Mais informações › Executar assim mesmo**. Para remover, use **Remover Artboards 2 AE.cmd**.
+Se o Windows mostrar o aviso do SmartScreen, clique em **Mais informações › Executar assim mesmo** (o instalador não tem assinatura paga). Para remover, abra o instalador de novo e clique em **Remover**.
 
 Photoshop 27+ · Windows 10 e 11 · requer o Creative Cloud.
 
@@ -85,7 +86,7 @@ cd artboards-2-ae
 python3 tools/build-installer.py
 ```
 
-O instalador sai em `outputs/` e requer o Xcode. Para Windows, `python tools/build-windows.py` gera o ZIP em `outputs/` em qualquer sistema. Detalhes técnicos e testes: [uxp/LEIA-ME.md](uxp/LEIA-ME.md).
+O instalador sai em `outputs/` e requer o Xcode. Para Windows, `python tools/build-windows.py` gera o ZIP em `outputs/`; rode no próprio Windows, sem instalar mais nada além do Python. Detalhes técnicos e testes: [uxp/LEIA-ME.md](uxp/LEIA-ME.md).
 
 ## Versões anteriores
 
