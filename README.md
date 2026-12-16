@@ -33,6 +33,18 @@ Um plugin do Photoshop que transforma cada artboard em um grupo, todos alinhados
 
 ## Instalar
 
+### Windows
+
+1. Baixe o `Artboards-2-AE-Windows-<versão>.zip` em [Releases](https://github.com/mooshmassacre/artboards-2-ae/releases) e extraia a pasta inteira.
+2. Feche o Photoshop e abra **Instalar Artboards 2 AE.cmd**.
+3. Abra o Photoshop e vá em **Plugins › Artboards 2 AE**.
+
+Se o Windows mostrar o aviso do SmartScreen, clique em **Mais informações › Executar assim mesmo**. Para remover, use **Remover Artboards 2 AE.cmd**.
+
+Photoshop 27+ · Windows 10 e 11 · requer o Creative Cloud.
+
+### Mac
+
 1. Baixe o `Artboards-2-AE-Instalador-<versão>.zip` em [Releases](https://github.com/mooshmassacre/artboards-2-ae/releases).
 2. Feche o Photoshop e abra **Instalar Artboards 2 AE**.
 3. Deixe marcadas as versões do Photoshop que quiser e clique em **Instalar**.
@@ -57,11 +69,11 @@ Photoshop 27+ · macOS 12+ · Apple Silicon e Intel · requer o Creative Cloud.
 
 ## Limites
 
-A versão 2.0 é **beta**, testada no Photoshop 2027 (28.0) e no After Effects 2027, no Mac.
+A versão 2.0 é **beta**, testada no Photoshop 2027 (28.0) e no After Effects 2027 no Mac, e no Photoshop 2026 (27.9) e no After Effects 2026 no Windows 11.
 
 - Só documentos RGB.
 - Uma máscara aplicada na própria artboard não é mantida; o painel avisa.
-- Ainda sem teste: Photoshop 27.x, Windows, preenchimento de padrão e efeitos na própria artboard.
+- Ainda sem teste: preenchimento de padrão. Efeitos na própria artboard não puderam ser testados: o Photoshop 27.9 não deixa aplicá-los.
 
 Encontrou um erro? Copie o diagnóstico pelo painel e abra uma [issue](https://github.com/mooshmassacre/artboards-2-ae/issues). Revise o texto antes: ele pode citar nomes de layers.
 
@@ -73,7 +85,7 @@ cd artboards-2-ae
 python3 tools/build-installer.py
 ```
 
-O instalador sai em `outputs/` e requer o Xcode. Detalhes técnicos e testes: [uxp/LEIA-ME.md](uxp/LEIA-ME.md).
+O instalador sai em `outputs/` e requer o Xcode. Para Windows, `python tools/build-windows.py` gera o ZIP em `outputs/` em qualquer sistema. Detalhes técnicos e testes: [uxp/LEIA-ME.md](uxp/LEIA-ME.md).
 
 ## Versões anteriores
 

@@ -21,3 +21,4 @@ outputs/Artboards-2-AE-Plugin-*.zip
 # Pacote do plugin UXP (gerado por tools/build-uxp.py).
 outputs/*.ccx
 outputs/Artboards-2-AE-Instalador-*.zip
+outputs/Artboards-2-AE-Windows-*.zip
