@@ -6,18 +6,17 @@ Requer Windows 10 ou 11, Photoshop 27 ou mais novo e o Creative Cloud instalado.
 Instalar
 1. Extraia o ZIP inteiro para uma pasta.
 2. Feche o Photoshop.
-3. De dois cliques em "Instalar Artboards 2 AE.cmd".
+3. De dois cliques em "Instalar Artboards 2 AE" e clique em Instalar.
 4. Abra o Photoshop e va em Plugins > Artboards 2 AE.
 
 Se o Windows avisar que protegeu o computador (SmartScreen), clique em
-"Mais informacoes" e depois em "Executar assim mesmo". O script so chama o
+"Mais informacoes" e depois em "Executar assim mesmo". O programa so chama o
 instalador oficial de plugins da Adobe.
 
 Outra opcao: de dois cliques no arquivo .ccx. O Creative Cloud abre e instala.
 
 Remover
-Feche o Photoshop e de dois cliques em "Remover Artboards 2 AE.cmd",
-ou remova pelo Creative Cloud.
+Feche o Photoshop, abra "Instalar Artboards 2 AE" e clique em Remover.
 
 Usar
 1. Abra o PSD com artboards. O painel mostra as artboards encontradas.

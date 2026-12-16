@@ -17,18 +17,18 @@ abertura; libere em **Ajustes do Sistema → Privacidade e Segurança**.
 ## Instalar (Windows)
 
 1. Extraia o `Artboards-2-AE-Windows-<versão>.zip` inteiro e feche o Photoshop.
-2. Abra **Instalar Artboards 2 AE.cmd**. Ele abre o Creative Cloud, se preciso, e usa o instalador
-   oficial de plugins da Adobe. Para remover, use **Remover Artboards 2 AE.cmd**.
+2. Abra **Instalar Artboards 2 AE** e clique em **Instalar**. Ele abre o Creative Cloud, se preciso, e usa
+   o instalador oficial de plugins da Adobe. Para remover, abra de novo e clique em **Remover**.
 
 Também dá para instalar com dois cliques no `.ccx`. O status -642 do agente da Adobe é tempo
-esgotado: o Creative Cloud estava fechado ou não respondeu. O script tenta até três vezes.
+esgotado: o Creative Cloud estava fechado ou não respondeu. O instalador tenta até três vezes.
 
 ### Gerar os pacotes
 
 - `python3 tools/build-installer.py`: instalador (requer Xcode), em `outputs/`.
 - `python3 tools/build-uxp.py`: `.ccx` único, que vale para todas as versões compatíveis.
-- `python3 tools/build-windows.py`: ZIP para Windows com o `.ccx` e os scripts de instalar e remover.
-  Roda em qualquer sistema, só com Python.
+- `python3 tools/build-windows.py`: ZIP para Windows com o instalador `.exe` e o `.ccx`.
+  Rode no Windows; usa o compilador C# do .NET Framework 4, que já vem no sistema.
 
 A Adobe registra plugins UXP para o Photoshop em geral, não por versão. O instalador gera uma cópia por
 versão marcada, limitada por `minVersion` e `maxVersion`, e usa o agente oficial da Adobe.
