@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 2.0.1 (beta) — 2026-12-16
+
+- Pacote para Windows (`tools/build-windows.py`): `.ccx` com scripts de instalar e remover que usam o instalador oficial da Adobe e abrem o Creative Cloud quando preciso.
+- O painel agora se atualiza quando um documento é fechado ou trocado sem aviso do Photoshop (por exemplo, por script), em vez de continuar mostrando um documento que já foi fechado.
+- Testado no Windows 11 com Photoshop 27.9 e After Effects 26.3: painel, conversão, salvar PSD, comparação de pixels e importação no AE.
+
 ## 2.0.0 (beta) — 2026-12-16
 
 - Novo plugin UXP para Photoshop, com painel próprio e motor reescrito.

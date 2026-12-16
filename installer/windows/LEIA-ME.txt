@@ -1,0 +1,28 @@
+Artboards 2 AE - Windows
+========================
+
+Requer Windows 10 ou 11, Photoshop 27 ou mais novo e o Creative Cloud instalado.
+
+Instalar
+1. Extraia o ZIP inteiro para uma pasta.
+2. Feche o Photoshop.
+3. De dois cliques em "Instalar Artboards 2 AE.cmd".
+4. Abra o Photoshop e va em Plugins > Artboards 2 AE.
+
+Se o Windows avisar que protegeu o computador (SmartScreen), clique em
+"Mais informacoes" e depois em "Executar assim mesmo". O script so chama o
+instalador oficial de plugins da Adobe.
+
+Outra opcao: de dois cliques no arquivo .ccx. O Creative Cloud abre e instala.
+
+Remover
+Feche o Photoshop e de dois cliques em "Remover Artboards 2 AE.cmd",
+ou remova pelo Creative Cloud.
+
+Usar
+1. Abra o PSD com artboards. O painel mostra as artboards encontradas.
+2. Escolha o quadro: Primeira ou Maior.
+3. Clique em Converter copia e depois em Salvar PSD...
+4. No After Effects, importe como Composition - Retain Layer Sizes.
+
+Licenca proprietaria: consulte LICENSE.md. Titular: @mooshmassacre.

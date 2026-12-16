@@ -116,7 +116,7 @@ async function convert() {
   } catch (error) {
     const problem = (error && error.message) || String(error);
     const host = require('uxp').host.version;
-    state = { ...state, mode: 'error', problem, diagnostic: `Artboards 2 AE 2.0.0\nPhotoshop ${host}\n${problem}\n${(error && error.stack) || ''}` };
+    state = { ...state, mode: 'error', problem, diagnostic: `Artboards 2 AE 2.0.1\nPhotoshop ${host}\n${problem}\n${(error && error.stack) || ''}` };
   }
   render();
 }
@@ -161,5 +161,16 @@ document.addEventListener('DOMContentLoaded', () => {
       refresh();
     }, 250);
   });
+  // Scripts and some host actions close or switch documents without a notification.
+  // A cheap poll catches those so the panel never shows a document that is gone.
+  setInterval(() => {
+    if (state.mode === 'busy') return;
+    const id = app.documents.length ? app.activeDocument.id : null;
+    if (['done', 'error'].includes(state.mode)) {
+      // Keep the result on screen while its document is still open.
+      if (app.documents.some((d) => d.id === state.docId)) return;
+    }
+    if (id !== state.docId || ['done', 'error'].includes(state.mode)) refresh();
+  }, 1000);
   render(); refresh();
 });

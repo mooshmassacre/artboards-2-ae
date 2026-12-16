@@ -1,4 +1,4 @@
-# Artboards 2 AE — plugin UXP 2.0.0 (beta)
+# Artboards 2 AE — plugin UXP 2.0.1 (beta)
 
 Converte as artboards de um PSD em grupos alinhados, prontos para importar no After Effects.
 
@@ -14,10 +14,21 @@ Requer o Creative Cloud, macOS 12 ou mais novo e Photoshop 27 ou mais novo.
 O app ainda não é assinado com Apple Developer ID. Em outro Mac, o macOS pode bloqueá-lo na primeira
 abertura; libere em **Ajustes do Sistema → Privacidade e Segurança**.
 
+## Instalar (Windows)
+
+1. Extraia o `Artboards-2-AE-Windows-<versão>.zip` inteiro e feche o Photoshop.
+2. Abra **Instalar Artboards 2 AE.cmd**. Ele abre o Creative Cloud, se preciso, e usa o instalador
+   oficial de plugins da Adobe. Para remover, use **Remover Artboards 2 AE.cmd**.
+
+Também dá para instalar com dois cliques no `.ccx`. O status -642 do agente da Adobe é tempo
+esgotado: o Creative Cloud estava fechado ou não respondeu. O script tenta até três vezes.
+
 ### Gerar os pacotes
 
 - `python3 tools/build-installer.py`: instalador (requer Xcode), em `outputs/`.
 - `python3 tools/build-uxp.py`: `.ccx` único, que vale para todas as versões compatíveis.
+- `python3 tools/build-windows.py`: ZIP para Windows com o `.ccx` e os scripts de instalar e remover.
+  Roda em qualquer sistema, só com Python.
 
 A Adobe registra plugins UXP para o Photoshop em geral, não por versão. O instalador gera uma cópia por
 versão marcada, limitada por `minVersion` e `maxVersion`, e usa o agente oficial da Adobe.
@@ -50,7 +61,12 @@ viram smart objects, para a máscara não mudar sua escala.
 
 - Só RGB.
 - Máscara aplicada na própria artboard não é mantida; o painel avisa.
-- Não testado: efeitos na própria artboard, preenchimento de padrão (Pattern), Photoshop 27.x e Windows.
+- Não testado: preenchimento de padrão (Pattern).
+- Efeitos na própria artboard: o Photoshop 27.9 recusa aplicá-los (o passo `effect` do `make-extra.jsx`
+  falha), então o caso não foi exercitado.
+
+No Windows, `run-engine.sh` não roda. Os scripts JSX podem ser executados pelo COM do Photoshop
+(por exemplo, `DoJavaScriptFile` via VBScript), e o `.psjs` gerado abre com `Photoshop.exe arquivo.psjs`.
 
 ## Testes
 
