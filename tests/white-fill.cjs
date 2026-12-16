@@ -1,0 +1,33 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('outputs/Artboards 2 AE 1.0.4-rc.9.jsx','utf8');
+const start=source.indexOf('    function whiteUnboundedFill('),end=source.indexOf('    function nonempty(',start);
+let flags={hasUserMask:true,userMaskEmpty:true},hist=Array(256).fill(0);hist[255]=100;
+const layer={kind:'solid'},previous={id:2},channels=['RGB'];
+const ctx={copy:{activeLayer:previous,activeChannels:channels,componentChannels:channels},find:()=>layer,desc:()=>({hasKey:k=>k in flags,getBoolean:k=>flags[k]}),S:x=>x,LayerKind:{SOLIDFILL:'solid',HUESATURATION:'hue'},select(){},ActionReference:function(){this.putEnumerated=this.putProperty=()=>{};},ActionDescriptor:function(){this.putReference=()=>{};},executeAction(){},DialogModes:{NO:0},executeActionGet:()=>({getList:()=>({count:hist.length,getInteger:i=>hist[i]})})};
+vm.createContext(ctx);vm.runInContext(source.slice(start,end),ctx);
+assert.equal(ctx.whiteUnboundedFill(1),true);
+assert.equal(ctx.copy.activeLayer,previous);assert.equal(ctx.copy.activeChannels,channels);
+hist[0]=1;assert.equal(ctx.whiteUnboundedFill(1),false);
+hist[0]=0;flags.hasVectorMask=true;assert.equal(ctx.whiteUnboundedFill(1),false);
+flags.hasVectorMask=false;delete flags.userMaskEmpty;assert.equal(ctx.whiteUnboundedFill(1),true);
+flags.hasUserMask=false;assert.equal(ctx.whiteUnboundedFill(1),false);flags.hasUserMask=true;
+hist[255]=0;assert.equal(ctx.whiteUnboundedFill(1),false);hist[255]=5679936;assert.equal(ctx.whiteUnboundedFill(1),true);
+flags.userMaskEmpty=true;layer.kind='text';assert.equal(ctx.whiteUnboundedFill(1),false);
+layer.kind='hue';assert.equal(ctx.whiteUnboundedFill(1),true);
+hist[12]=1;assert.equal(ctx.whiteUnboundedFill(1),false);hist[12]=0;
+flags.hasUserMask=false;assert.equal(ctx.whiteUnboundedFill(1),true);
+flags.hasVectorMask=true;assert.equal(ctx.whiteUnboundedFill(1),false);flags.hasVectorMask=false;
+delete flags.hasUserMask;assert.equal(ctx.whiteUnboundedFill(1),false);flags.hasUserMask=true;
+layer.kind='solid';ctx.executeActionGet=()=>{throw Error('unsupported');};assert.equal(ctx.whiteUnboundedFill(1),false);
+assert.equal(ctx.copy.activeLayer,previous);assert.equal(ctx.copy.activeChannels,channels);
+console.log('PASS white fill recognition, nonwhite mask, vector mask, missing userMaskEmpty, missing raster mask, empty histogram, text exclusion, failed read and state restoration');
+
+// Reproduce Photoshop's post-crop Get failure: neither getter may be used.
+let restored;
+Object.defineProperty(ctx.copy,'activeLayer',{get(){throw Error('Get unavailable');},configurable:true});
+Object.defineProperty(ctx.copy,'activeChannels',{get(){throw Error('Get unavailable');},set(v){restored=v;},configurable:true});
+ctx.executeActionGet=()=>({getList:()=>({count:256,getInteger:i=>i===255?5679936:0})});
+assert.equal(ctx.whiteUnboundedFill(1),true);assert.equal(restored,channels);
+ctx.executeActionGet=()=>{throw Error('Histogram unavailable');};
+assert.equal(ctx.whiteUnboundedFill(1),false);assert.equal(restored,channels);
+console.log('PASS post-crop unavailable active layer/channel getters and safe histogram failure');

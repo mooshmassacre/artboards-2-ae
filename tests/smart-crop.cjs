@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const s=fs.readFileSync('outputs/Artboards 2 AE 1.0.4-rc.9.jsx','utf8');
+const before={transform:[0,0,100,0,100,100,0,100],nonAffineTransform:[0,0,100,0,100,100,0,100],warp:'same',quilt:''};const filters={isEqual:()=>true};before.filters=filters;
+const after=JSON.parse(JSON.stringify(before));after.filters=filters;for(const k of ['transform','nonAffineTransform'])after[k]=after[k].map((n,i)=>n+(i%2?0:-2020));
+const c={near:(a,b)=>Math.abs(a-b)<=.05,smartGeometry:()=>after,sameWarp:(a,b)=>a===b};vm.createContext(c);
+vm.runInContext(s.slice(s.indexOf('    function sameSmartGeometry('),s.indexOf('    function checkPositions(')),c);
+const rec={id:436,smartCrop:before},expected=[-363,101,1171,965],actual=[-363,101,1172,964];
+assert(c.smartCropRounding(rec,actual,expected,-2020,0));
+assert(!c.smartCropRounding({},actual,expected,-2020,0));
+assert(!c.smartCropRounding(rec,[-363,101,1173,964],expected,-2020,0));
+after.nonAffineTransform[0]+=1;assert(!c.smartCropRounding(rec,actual,expected,-2020,0));after.nonAffineTransform[0]-=1;
+after.warp='changed';assert(!c.smartCropRounding(rec,actual,expected,-2020,0));
+c.smartGeometry=()=>null;assert(!c.smartCropRounding(rec,actual,expected,-2020,0));
+console.log('PASS reported rounding, strict normal bounds, >1px rejection, changed corner, changed warp and missing geometry');
