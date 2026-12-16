@@ -4,7 +4,7 @@ const { localFileSystem } = require('uxp').storage;
 const engine = require('./src/engine.js');
 
 const $ = (id) => document.getElementById(id);
-const options = { canvas: 'first', clip: true, backgrounds: true, unlock: true };
+const options = { canvas: 'first', clip: true, groupMasks: true, backgrounds: true, unlock: true };
 const size = (w, h) => `${w} × ${h}`;
 const PLACEHOLDER = [{ width: 12, height: 7 }, { width: 8, height: 12 }, { width: 17, height: 10 }];
 
@@ -56,7 +56,8 @@ function render() {
     $(id).setAttribute('aria-checked', String(on));
     if (boards.length) $(id).querySelector('.segment-size').textContent = size(...sizeOf(boards, id));
   }
-  for (const id of ['clip', 'backgrounds', 'unlock']) {
+  $('groupMasks').classList.toggle('hidden', !options.clip);
+  for (const id of ['clip', 'groupMasks', 'backgrounds', 'unlock']) {
     $(id).classList.toggle('on', options[id]);
     $(id).setAttribute('aria-checked', String(options[id]));
   }
@@ -146,7 +147,7 @@ function press(id, handler) {
 document.addEventListener('DOMContentLoaded', () => {
   press('first', () => { options.canvas = 'first'; render(); });
   press('largest', () => { options.canvas = 'largest'; render(); });
-  for (const id of ['clip', 'backgrounds', 'unlock']) press(id, () => { options[id] = !options[id]; render(); });
+  for (const id of ['clip', 'groupMasks', 'backgrounds', 'unlock']) press(id, () => { options[id] = !options[id]; render(); });
   press('primary', () => primary && primary());
   press('secondary', () => secondary && secondary());
   let timer = null;

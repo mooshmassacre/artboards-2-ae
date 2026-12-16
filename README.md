@@ -1,37 +1,90 @@
-# Artboards 2 AE
+<p align="center">
+  <img src="docs/banner.png" alt="Artboards 2 AE — as artboards do Photoshop, prontas para animar no After Effects" width="100%">
+</p>
 
-Versão **1.0.3** — script JSX para converter artboards do Adobe Photoshop em grupos, preparando um PSD para After Effects.
+<h1 align="center">Artboards 2 AE</h1>
 
-## Uso
+<p align="center">As artboards do Photoshop, prontas para animar no After Effects.</p>
 
-No Photoshop, execute `outputs/Artboards 2 AE.jsx` por **Arquivo → Scripts → Procurar…**.
+<p align="center">
+  <a href="https://github.com/mooshmassacre/artboards-2-ae/releases"><b>Baixar</b></a>
+  ·
+  <a href="#usar">Usar</a>
+  ·
+  <a href="#montar-do-código">Montar</a>
+  ·
+  <a href="#licença">Licença</a>
+</p>
 
-O script trabalha numa cópia e usa a primeira artboard, de cima para baixo no painel Layers, como canvas final. Alinha a origem de todas as artboards ao mesmo quadro, preservando as posições internas de suas layers, com opções de recorte, fundos editáveis e desbloqueio de layers.
+---
 
-Consulte [o guia completo](outputs/LEIA-ME.md) para instruções e limitações.
+Um plugin do Photoshop que transforma cada artboard em um grupo, todos alinhados no mesmo quadro. No After Effects, cada um chega como uma composição, **com as layers separadas**.
 
-## Validação
+- **Tamanhos diferentes** — escolha o quadro da primeira artboard ou da maior
+- **Máscaras** preservadas nas layers, nos grupos e nos smart objects
+- **Preenchimentos e ajustes** — cor sólida, degradê, curvas, níveis e matiz
+- **Recorte limpo** — nada vaza para fora das artboards menores
+- **Cor de fundo** de cada artboard mantida
+- **Original intacto** — a conversão é feita numa cópia
 
-Com Node.js instalado, execute na raiz do repositório:
+<p align="center">
+  <img src="docs/como-funciona.png" alt="Três artboards de tamanhos diferentes no Photoshop viram três composições alinhadas no After Effects" width="100%">
+</p>
 
-```sh
-node tests/validate.cjs
+## Instalar
+
+1. Baixe o `Artboards-2-AE-Instalador-<versão>.zip` em [Releases](https://github.com/mooshmassacre/artboards-2-ae/releases).
+2. Feche o Photoshop e abra **Instalar Artboards 2 AE**.
+3. Deixe marcadas as versões do Photoshop que quiser e clique em **Instalar**.
+
+Na primeira vez, libere em **Ajustes do Sistema › Privacidade e Segurança › Abrir Mesmo Assim** (o app não tem a assinatura paga da Apple). Para remover, abra o instalador de novo e desmarque a versão.
+
+Photoshop 27+ · macOS 12+ · Apple Silicon e Intel · requer o Creative Cloud.
+
+## Usar
+
+1. No Photoshop, abra o PSD e vá em **Plugins › Artboards 2 AE**.
+2. Escolha o tamanho do quadro: **Primeira** ou **Maior**.
+3. Clique em **Converter cópia** e depois em **Salvar PSD…**.
+4. No After Effects, importe como **Composition – Retain Layer Sizes**.
+
+| Opção | O que faz |
+|---|---|
+| Recortar nas artboards | Esconde o que passa da borda de cada artboard |
+| Máscara nos grupos | Cria também uma máscara em cada grupo. Desligada, os grupos ficam livres e o recorte fica só nas layers |
+| Manter cor de fundo | Cria uma layer com a cor de fundo da artboard |
+| Desbloquear layers | Solta as travas na cópia |
+
+## Limites
+
+A versão 2.0 é **beta**, testada no Photoshop 2027 (28.0) e no After Effects 2027, no Mac.
+
+- Só documentos RGB.
+- Uma máscara aplicada na própria artboard não é mantida; o painel avisa.
+- Ainda sem teste: Photoshop 27.x, Windows, preenchimento de padrão e efeitos na própria artboard.
+
+Encontrou um erro? Copie o diagnóstico pelo painel e abra uma [issue](https://github.com/mooshmassacre/artboards-2-ae/issues). Revise o texto antes: ele pode citar nomes de layers.
+
+## Montar do código
+
+```bash
+git clone https://github.com/mooshmassacre/artboards-2-ae.git
+cd artboards-2-ae
+python3 tools/build-installer.py
 ```
 
-A correção da versão **1.0.3** foi confirmada por **@mooshmassacre em 24/09/2026**, no PSD que apresentava aninhamento indevido de grupos durante a conversão. O diagnóstico desse caso foi obtido no Photoshop 27.10.0. A versão 1.0.2 já havia sido validada pelo autor no Photoshop e no After Effects em outro teste; não houve confirmação específica de novo teste no After Effects para esta correção.
+O instalador sai em `outputs/` e requer o Xcode. Detalhes técnicos e testes: [uxp/LEIA-ME.md](uxp/LEIA-ME.md).
 
-A análise de sintaxe e os **24 testes automatizados** de lógica usam substitutos das APIs e complementam a validação manual. Esta correção desativa as automações de artboards na cópia e verifica a hierarquia antes do alinhamento.
+## Versões anteriores
 
-## Arquivos
+- [Script JSX 1.0.3](outputs/LEIA-ME.md) — a versão estável anterior, sem painel. Teste com `node tests/validate.cjs`.
+- [Painel CEP 0.1.0-beta.1](plugin/LEIA-ME-PLUGIN.md) — descontinuado.
 
-- `outputs/Artboards 2 AE.jsx`: script distribuível.
-- `outputs/LEIA-ME.md`: documentação para uso.
-- `tests/validate.cjs`: validação de sintaxe, geometria e proteções.
-- `CHANGELOG.md`: histórico de versões.
+[Histórico completo](CHANGELOG.md)
 
-## Licença e créditos
+## Licença
 
-Titular: **@mooshmassacre**. Este projeto usa uma [licença proprietária restrita](LICENSE); não é open source.
+Titular: **@mooshmassacre**. [Licença proprietária restrita](LICENSE); não é open source. O texto completo prevalece sobre este resumo.
 
 - Uso não comercial e adaptações internas permitidos com créditos.
 - Uso comercial sujeito a cadastro escrito e pagamento de **10% do lucro de cada trabalho** que utilizar a ferramenta, conforme a licença.
@@ -40,26 +93,14 @@ Titular: **@mooshmassacre**. Este projeto usa uma [licença proprietária restri
 
 Crédito obrigatório: **Ferramenta utilizada: Artboards 2 AE — @mooshmassacre. https://github.com/mooshmassacre/artboards-2-ae**
 
-O texto completo da licença prevalece sobre este resumo. A licença acompanha as cópias deste commit em diante. A tag histórica `v1.0.0` permanece inalterada e não contém o arquivo de licença.
+### Uso comercial
 
-## Uso comercial
-
-Solicite cadastro em **gustavo@mooshmassacre.studio** antes de iniciar uso comercial. No Brasil, pagamento por **Pix em reais**; para clientes internacionais, **PayPal**, com moeda e condições acordadas no cadastro. Os dados de pagamento são fornecidos em privado.
-
-O fluxo é: solicitação → condições e licença → aceite → ativação escrita → demonstrativo por trabalho → pagamento → confirmação de recebimento. Não há mensalidade ou taxa de cadastro; os royalties seguem a licença.
+Peça o cadastro em **gustavo@mooshmassacre.studio** antes de começar. Sem mensalidade nem taxa de cadastro. Pagamento por **Pix** no Brasil ou **PayPal** no exterior.
 
 - [Processo comercial completo](outputs/comercial/PROCESSO-COMERCIAL.md)
 - [Modelos de cadastro, aceite e apuração](outputs/comercial/MODELOS-DE-MENSAGENS.md)
 - [Modelo vazio de controle interno](outputs/comercial/REGISTRO-INTERNO-MODELO.md)
 
-Somente modelos vazios devem ser versionados. Dados de clientes, contratos preenchidos e comprovantes ficam em armazenamento privado. Este repositório não envia mensagens nem processa pagamentos.
+---
 
-## Plugin UXP 2.0 — beta
-
-Novo plugin para Photoshop, com motor reescrito para artboards de tamanhos diferentes, máscaras, preenchimentos e ajustes. Testado no Photoshop 28.0. Consulte [uxp/LEIA-ME.md](uxp/LEIA-ME.md).
-
-## Painel CEP — legado
-
-O novo painel **Artboards 2 AE 0.1.0-beta.1** reaproveita o motor JSX 1.0.3 e inclui ícones para a barra lateral de painéis recolhidos do Photoshop. Consulte [instalação e limitações](plugin/LEIA-ME-PLUGIN.md). Esta beta ainda precisa de validação dentro do Photoshop 27.x; não substitui a release estável do JSX.
-
-Para gerar o pacote macOS: `python3 tools/build-plugin.py`. Para verificar a integração simulada: `node tests/plugin.cjs`. O instalador explica e solicita a ativação do modo de desenvolvimento CEP 12 necessário para esta extensão não assinada.
+**English** — Artboards 2 AE is a Photoshop plugin that turns each artboard into a group, aligned to a single frame, so After Effects imports every artboard as its own composition with separate layers. It handles artboards of different sizes, masks, fill and adjustment layers, and always works on a copy. Beta. Download the Mac installer from [Releases](https://github.com/mooshmassacre/artboards-2-ae/releases). Photoshop 27+, macOS 12+. Proprietary license: free for non-commercial use with credit; commercial use requires registration and royalties.

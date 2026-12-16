@@ -136,15 +136,20 @@ final class Model: ObservableObject {
     }
 }
 
-/// The mark: frames of different sizes sharing one corner.
+/// The mark: frames of different sizes sharing one corner. The front one hides the lines behind it.
 struct Mark: View {
+    let u: CGFloat = 3
     var body: some View {
         ZStack(alignment: .topLeading) {
-            frame(51, 30, .secondary.opacity(0.6)); frame(27, 51, .secondary.opacity(0.6)); frame(36, 39, accent)
-        }.frame(width: 51, height: 51, alignment: .topLeading).accessibilityHidden(true)
+            frame(9, 17, .secondary.opacity(0.7)); frame(17, 10, .secondary.opacity(0.7)); frame(12.4, 13, accent)
+        }
+        .compositingGroup().frame(width: 17 * u, height: 17 * u, alignment: .topLeading).accessibilityHidden(true)
     }
     func frame(_ w: CGFloat, _ h: CGFloat, _ color: Color) -> some View {
-        RoundedRectangle(cornerRadius: 5).strokeBorder(color, lineWidth: 4).frame(width: w, height: h)
+        ZStack {
+            RoundedRectangle(cornerRadius: 2 * u).fill(Color.black).blendMode(.destinationOut)
+            RoundedRectangle(cornerRadius: 2 * u).strokeBorder(color, lineWidth: 1.5 * u)
+        }.frame(width: w * u, height: h * u)
     }
 }
 
@@ -191,7 +196,7 @@ struct Content: View {
             case .done(let title): finished(title)
             case .failed(let text): failed(text)
             }
-        }.padding(EdgeInsets(top: 34, leading: 28, bottom: 24, trailing: 28)).frame(width: 400)
+        }.padding(EdgeInsets(top: 60, leading: 28, bottom: 28, trailing: 28)).frame(width: 400).fixedSize().ignoresSafeArea()
     }
     func header(_ title: String, _ text: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {

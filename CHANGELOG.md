@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 2.0.0 (beta) — 2026-12-16
+
+- Novo plugin UXP para Photoshop, com painel próprio e motor reescrito.
+- Converte artboards de tamanhos diferentes, layers com máscara, preenchimentos de cor e degradê e camadas de ajuste.
+- Recorta por máscara vetorial o que passa de artboards menores que o quadro, para não vazar no After Effects.
+- Opção de criar ou não máscara nos grupos, mantendo o recorte nas layers.
+- Instalador para Mac que detecta as versões do Photoshop e instala ou remove em cada uma.
+- Nova identidade: ícone, painel e documentação.
+- Testado no Photoshop 28.0 e no After Effects 2027 com PSDs de teste.
+
 ## 1.0.3 — 2026-09-24
 
 - Corrige aninhamento automático de grupos durante a dissolução das artboards, que causava deslocamento duplicado de conteúdo.

@@ -31,6 +31,8 @@ versão marcada, limitada por `minVersion` e `maxVersion`, e usa o agente oficia
 
 O original não é alterado. Com **Primeira**, o que passa do quadro continua nas layers.
 
+Com **Máscara nos grupos** desligada, o recorte usa só as máscaras das layers e o limite do quadro.
+
 ## Como funciona
 
 Cada artboard recebe um marcador de 1 px, usado para alinhar e conferir o grupo, e removido no fim.

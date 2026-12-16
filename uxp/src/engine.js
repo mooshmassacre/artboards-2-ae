@@ -179,7 +179,7 @@ async function convertCopy(copy, options, progress) {
         const [l, t, r, bt] = boundsOf(now[k]);
         if (r <= l || bt <= t || (l >= l0 && t >= t0 && r <= r0 && bt <= b0)) continue;
         if (now[k].hasVectorMask) {
-          warnings.push(`"${leaves[k].name}" (${b.name}): já tem máscara vetorial e pode aparecer fora da artboard no After Effects.`);
+          warnings.push(`"${leaves[k].name}" (${b.name}): já tem máscara vetorial e pode aparecer fora da artboard${options.groupMasks ? ' no After Effects' : ''}.`);
           continue;
         }
         let id = leaves[k].id;
@@ -210,7 +210,7 @@ async function convertCopy(copy, options, progress) {
     done.blendMode = constants.BlendMode.NORMAL;
     done.opacity = b.opacity / 255 * 100;
     await play([...(b.effects ? [{ _obj: 'set', _target: [{ _ref: 'property', _property: 'layerEffects' }, { _ref: 'layer', _id: b.group }], to: b.effects }] : []),
-      ...(options.clip ? [...selectLayers([b.group]), selectRect(b.rect), maskFromSelection, deselect] : [])]);
+      ...(options.clip && options.groupMasks ? [...selectLayers([b.group]), selectRect(b.rect), maskFromSelection, deselect] : [])]);
   }
 
   progress('Alinhando grupos', 0.65);
