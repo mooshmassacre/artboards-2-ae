@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Artboards 2 AE</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <img class="brand-icon" src="assets/mark.svg" width="42" height="42" alt="">
+  <div><h1>Artboards <span>2 AE</span></h1><p>DO LAYOUT À ANIMAÇÃO</p></div>
+  <span class="badge" title="Plugin em validação">BETA</span>
+</header>
+<main>
+  <section class="document-card" aria-labelledby="doc-label">
+    <div class="eyebrow"><span id="doc-label">DOCUMENTO ATIVO</span><button id="refresh" class="icon-button" type="button" title="Atualizar documento" aria-label="Atualizar documento">↻</button></div>
+    <h2 id="doc-name">Conectando ao Photoshop…</h2>
+    <p id="doc-info" class="muted">Lendo o documento ativo.</p>
+    <div class="flow" aria-hidden="true"><span class="boards"><i></i><i></i><i></i></span><span class="flow-arrow">→</span><span class="layers"><i></i><i></i><i></i></span><span class="flow-label">Grupos para animar</span></div>
+  </section>
+  <section class="options" aria-labelledby="options-heading">
+    <h3 id="options-heading">Preparar a cópia</h3>
+    <label class="option"><input id="clip" type="checkbox" checked><span><strong>Preservar recortes</strong><small>Mantém os limites de cada artboard.</small></span></label>
+    <label class="option"><input id="bg" type="checkbox" checked><span><strong>Preservar fundos</strong><small>Cria fundos de cor sólida editáveis.</small></span></label>
+    <label class="option"><input id="unlock" type="checkbox" checked><span><strong>Desbloquear layers</strong><small>Deixa a cópia pronta para animação.</small></span></label>
+    <label class="option"><input id="save" type="checkbox" checked><span><strong>Salvar PSD ao terminar</strong><small>Você escolhe o nome e o destino.</small></span></label>
+  </section>
+  <p class="canvas-note">O quadro terá o tamanho da primeira artboard no painel Layers. Todos os grupos serão alinhados e ficarão sobrepostos.</p>
+  <button id="convert" class="primary" type="button" disabled>Converter artboards <span aria-hidden="true">↗</span></button>
+  <p class="safe-note">Trabalha em uma cópia. Seu original é preservado.</p>
+  <section id="result" class="result" hidden aria-live="polite"><strong id="result-title"></strong><p id="status"></p><details id="details" hidden><summary>Ver diagnóstico</summary><textarea id="diagnostic" readonly aria-label="Diagnóstico copiável"></textarea></details></section>
+  <details class="help"><summary>Como usar no After Effects</summary><p>Importe o PSD como <strong>Composition – Retain Layer Sizes</strong>. Os grupos ficam sobrepostos: oculte os superiores para conferir os inferiores.</p><p>Para acesso pelo ícone, encaixe este painel na lateral do Photoshop e recolha a coluna de painéis.</p></details>
+</main>
+<footer><span>@mooshmassacre</span><button id="license" type="button">Licença e uso comercial ↗</button><small>Painel 0.1.0 beta · Conversão 1.0.3</small></footer>
+<script src="panel.js"></script>
+</body>
+</html>

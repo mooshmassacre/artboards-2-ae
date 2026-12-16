@@ -1,0 +1,7 @@
+{
+  "engineVersion": "1.0.3",
+  "panelVersion": "0.1.0-beta.1",
+  "source": "outputs/Artboards 2 AE.jsx",
+  "sourceSHA256": "fed0b637f50b45b058d880a56e90093cdc80f325663b937a9c11a71828d7f664",
+  "adaptation": "Entrypoint, panel options and return values only; conversion functions unchanged."
+}

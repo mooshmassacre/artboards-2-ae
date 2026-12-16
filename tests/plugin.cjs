@@ -1,0 +1,24 @@
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const bridge=fs.readFileSync('plugin/host/bridge.jsx','utf8');
+let options, fail=false, nested;
+const ctx={File:()=>({parent:{fsName:'/plugin/host'},exists:true}),app:{documents:[]},$:{fileName:'/plugin/host/bridge.jsx',evalFile(){if(fail)throw Error('load failed');}},A2AEEngine:{run(o){options=o;nested=JSON.parse(ctx.A2AE.run(true,true,true,true));return {status:'success',message:'texto "especial"\n\\ fim'};}}};
+vm.createContext(ctx);vm.runInContext(bridge,ctx);
+assert.equal(JSON.parse(ctx.A2AE.info()).status,'empty');
+assert.equal(JSON.parse(ctx.A2AE.run('true',true,true,true)).status,'error');
+let r=JSON.parse(ctx.A2AE.run(true,false,true,false));
+assert.equal(r.message,'texto "especial"\n\\ fim');
+assert.deepEqual(JSON.parse(JSON.stringify(options)),{clip:true,bg:false,unlock:true,save:false});
+assert.equal(nested.status,'error');
+fail=true;assert.equal(JSON.parse(ctx.A2AE.run(true,true,true,true)).status,'error');
+fail=false;assert.equal(JSON.parse(ctx.A2AE.run(true,true,true,true)).status,'success');
+const nodes={}, pending=[];function node(id){return nodes[id]||(nodes[id]={checked:true,addEventListener(t,f){this[t]=f;},setAttribute(){}});}
+const panel={document:{getElementById:node},window:{__adobe_cep__:{evalScript(code,cb){pending.push({code,cb});}},addEventListener(){}}};
+vm.runInNewContext(fs.readFileSync('plugin/panel.js','utf8'),panel);
+assert.equal(pending[0].code,'A2AE.info()');assert.equal(node('convert').disabled,true);
+pending.shift().cb(JSON.stringify({status:'ready',name:'Doc',message:'11 artboards'}));
+assert.equal(node('convert').disabled,false);node('bg').checked=false;node('convert').click();node('convert').click();
+assert.equal(pending.length,1);assert.equal(pending[0].code,'A2AE.run(true,false,true,true)');assert.equal(node('clip').disabled,true);
+pending.shift().cb(JSON.stringify({status:'error',message:'position failed',diagnostic:'details'}));
+assert.equal(node('diagnostic').value,'details');assert.equal(node('clip').disabled,false);
+pending.shift().cb('EvalScript error.');assert.equal(node('convert').disabled,true);
+console.log('PASS bridge serialization, input validation, reentrancy, recovery, panel state and duplicate conversion protection');

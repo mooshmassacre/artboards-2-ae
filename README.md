@@ -53,3 +53,9 @@ O fluxo é: solicitação → condições e licença → aceite → ativação e
 - [Modelo vazio de controle interno](outputs/comercial/REGISTRO-INTERNO-MODELO.md)
 
 Somente modelos vazios devem ser versionados. Dados de clientes, contratos preenchidos e comprovantes ficam em armazenamento privado. Este repositório não envia mensagens nem processa pagamentos.
+
+## Painel Photoshop — beta
+
+O novo painel **Artboards 2 AE 0.1.0-beta.1** reaproveita o motor JSX 1.0.3 e inclui ícones para a barra lateral de painéis recolhidos do Photoshop. Consulte [instalação e limitações](plugin/LEIA-ME-PLUGIN.md). Esta beta ainda precisa de validação dentro do Photoshop 27.x; não substitui a release estável do JSX.
+
+Para gerar o pacote macOS: `python3 tools/build-plugin.py`. Para verificar a integração simulada: `node tests/plugin.cjs`. O instalador explica e solicita a ativação do modo de desenvolvimento CEP 12 necessário para esta extensão não assinada.

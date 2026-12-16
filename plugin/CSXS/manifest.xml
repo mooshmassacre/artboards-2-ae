@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0" ExtensionBundleId="studio.mooshmassacre.artboards2ae" ExtensionBundleVersion="0.1.0" ExtensionBundleName="Artboards 2 AE">
+  <ExtensionList><Extension Id="studio.mooshmassacre.artboards2ae.panel" Version="0.1.0"/></ExtensionList>
+  <ExecutionEnvironment>
+    <HostList><Host Name="PHXS" Version="[27.0,28.0)"/><Host Name="PHSP" Version="[27.0,28.0)"/></HostList>
+    <LocaleList><Locale Code="All"/></LocaleList>
+    <RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="12.0"/></RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="studio.mooshmassacre.artboards2ae.panel">
+      <DispatchInfo>
+        <Resources><MainPath>./index.html</MainPath><ScriptPath>./host/bridge.jsx</ScriptPath></Resources>
+        <Lifecycle><AutoVisible>true</AutoVisible></Lifecycle>
+        <UI>
+          <Type>Panel</Type><Menu>Artboards 2 AE</Menu>
+          <Geometry><Size><Height>660</Height><Width>340</Width></Size><MinSize><Height>410</Height><Width>280</Width></MinSize></Geometry>
+          <Icons>
+            <Icon Type="Normal">./assets/icon-light.png</Icon>
+            <Icon Type="RollOver">./assets/icon-accent.png</Icon>
+            <Icon Type="DarkNormal">./assets/icon-dark.png</Icon>
+            <Icon Type="DarkRollOver">./assets/icon-accent.png</Icon>
+          </Icons>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

@@ -14,3 +14,6 @@ outputs/releases/
 outputs/diagnostico*/
 outputs/*-rc.*/
 outputs/*-rc.*.zip
+
+# Pacote local do painel Photoshop (gerado por tools/build-plugin.py).
+outputs/Artboards-2-AE-Plugin-*.zip
